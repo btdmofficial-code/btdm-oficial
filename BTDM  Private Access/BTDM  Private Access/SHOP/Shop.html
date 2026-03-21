@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTDM | SHOP</title>
+    <link rel="stylesheet" href="Shopstyle.css">
+    <link rel="icon" type="image/png" href="../favicon.png">
+</head>
+<body>
+
+    <div id="preloader">
+        <img src="../Artboard.png" class="loading-logo">
+    </div>
+
+    <div id="cursor"></div>
+    <div id="star-container"></div>
+    <div id="audio-toggle" onclick="toggleAudio()" class="interactive">Sound: OFF</div>
+
+    <audio id="bg-beat" loop>
+        <source src="/MENU/beat-trap.mp3" type="audio/mpeg">
+    </audio>
+
+    <a href="Index.html">
+        <img src="../Artboard.png" class="logo-corner">
+    </a>
+
+    <header>
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="/MENU/Menu.html" class="nav-link">Home</a></li>
+                <li><a href="/SOLD/Vend.html" class="nav-link">Vendidos</a></li>
+                <li><a href="/CONTA/Cont.html" class="nav-link">Contactos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="shop-container">
+        <div class="product-card interactive">
+            <img src="/SOLD/3.png" class="product-img">
+            <div class="product-name">AARAD "ORBIT" TEE</div>
+            <div class="product-price">€45.00</div>
+            <a href="#" class="btn-buy shop-btn">Em Breve</a>
+        </div>
+
+        <div class="product-card interactive">
+            <img src="/SOLD/3.png" class="product-img">
+            <div class="product-name">AARAD "NEBULA" HOODIE</div>
+            <div class="product-price">€85.00</div>
+            <a href="#" class="btn-buy shop-btn">Em Breve</a>
+        </div>
+
+        <div class="product-card interactive">
+            <img src="/SOLD/2.png" class="product-img">
+            <div class="product-name">AARAD "VOID" PANTS</div>
+            <div class="product-price">€70.00</div>
+            <a href="#" class="btn-buy shop-btn">Em Breve</a>
+        </div>
+
+        <div class="product-card interactive">
+            <img src="/SOLD/2.png" class="product-img">
+            <div class="product-name">AARAD "PULSE" CAP</div>
+            <div class="product-price">€30.00</div>
+            <a href="#" class="btn-buy shop-btn">Em Breve</a>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+    <div class="footer-line"></div>
+    <div class="footer-content">
+        <span class="copyright">© 2026 AARAD ARCHIVE — ALL RIGHTS RESERVED</span>
+        <nav class="footer-nav">
+            <a href="termos.html" class="footer-link interactive">Termos & Condições</a>
+            <a href="Contactos.html" class="footer-link interactive">Suporte</a>
+        </nav>
+        <span class="location">LUANDA // INTERNATIONAL SHIPPING</span>
+    </div>
+</footer>
+
+    <script>
+        // 1. GERAR ESTRELAS
+        function createStars() {
+            const container = document.getElementById('star-container');
+            for (let i = 0; i < 150; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 3 + 'px';
+                star.style.width = size; star.style.height = size;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+                container.appendChild(star);
+            }
+        }
+        createStars();
+
+        // 2. LÓGICA DO BOTÃO INTELIGENTE (Conectado à Home)
+        function checkShopStatus() {
+    const status = localStorage.getItem("aarad_status"); // Pega o sinal da Home
+    const btns = document.querySelectorAll('.shop-btn');
+
+    // COLOQUE SEUS LINKS DO STRIPE AQUI NA ORDEM DAS PEÇAS
+    const stripeLinks = [
+        "https://buy.stripe.com/SEU_LINK_PECA_1",
+        "https://buy.stripe.com/SEU_LINK_PECA_2",
+        "https://buy.stripe.com/SEU_LINK_PECA_3",
+        "https://buy.stripe.com/SEU_LINK_PECA_4"
+    ];
+
+    if (status === "released") {
+        btns.forEach((btn, index) => {
+            // Se o tempo acabou, o botão "liga"
+            btn.innerText = "Comprar Agora";
+            btn.classList.add('btn-released');
+            btn.href = stripeLinks[index]; 
+            btn.setAttribute("target", "_blank"); // Abre em aba nova
+        });
+    } else {
+        // Se ainda estiver bloqueado
+        btns.forEach(btn => {
+            btn.innerText = "Em Breve";
+            btn.href = "#"; // Impede de clicar
+            btn.classList.remove('btn-released');
+        });
+    }
+}
+
+// Verifica o status a cada 1 segundo para o drop ser instantâneo
+setInterval(checkShopStatus, 1000);
+        // Checar a cada segundo se o tempo acabou na Home
+        setInterval(checkShopStatus, 1000);
+
+        // 3. CURSOR E PARALLAX
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', e => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            const moveX = (e.clientX - window.innerWidth / 2) * 0.015;
+            const moveY = (e.clientY - window.innerHeight / 2) * 0.015;
+            document.getElementById('star-container').style.transform = `translate(${moveX}px, ${moveY}px)`;
+        });
+
+        document.querySelectorAll('.interactive, .nav-link').forEach(el => {
+            el.addEventListener('mouseenter', () => { cursor.style.transform = 'translate(-50%, -50%) scale(2.5)'; cursor.style.background = 'rgba(255,255,255,0.1)'; });
+            el.addEventListener('mouseleave', () => { cursor.style.transform = 'translate(-50%, -50%) scale(1)'; cursor.style.background = 'transparent'; });
+        });
+
+        // 4. SOM E PRELOADER
+        const beat = document.getElementById('bg-beat');
+        function toggleAudio() {
+            if (beat.paused) { beat.play(); document.getElementById('audio-toggle').innerText = "Sound: ON"; }
+            else { beat.pause(); document.getElementById('audio-toggle').innerText = "Sound: OFF"; }
+        }
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').style.opacity = '0';
+                setTimeout(() => document.getElementById('preloader').remove(), 1000);
+            }, 1500);
+        });
+
+
+        document.querySelectorAll('.interactive, .nav-link, .footer-link').forEach(el => {
+    // ... resto do código do cursor ...
+});
+    </script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+
+        /* --- ESTILOS BASE E TEXTURA --- */
+        body { 
+            margin: 0; background-color: #000; color: #fff;
+            font-family: 'Helvetica Neue', Arial, sans-serif; overflow: hidden;
+            cursor: none; height: 100vh;
+        }
+
+        body::before {
+            content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.05; pointer-events: none; z-index: 9999;
+        }
+
+        /* --- PRELOADER --- */
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; z-index: 20000; display: flex;
+            justify-content: center; align-items: center; transition: opacity 1s ease;
+        }
+        .loading-logo { width: 120px; animation: pulse 1.5s infinite ease; }
+        @keyframes pulse { 0%, 30% { opacity: 0.3; transform: scale(0.9); } 50% { opacity: 1; transform: scale(1); } }
+
+        /* --- CURSOR MIRA --- */
+        #cursor {
+            width: 15px; height: 15px; border: 1px solid #fff; border-radius: 50%;
+            position: fixed; pointer-events: none; z-index: 10000;
+            transform: translate(-50%, -50%); transition: transform 0.1s ease;
+        }
+
+        /* --- FUNDO DE ESTRELAS --- */
+        #star-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+        .star { position: absolute; background: white; border-radius: 50%; opacity: 0.3; animation: twinkle var(--duration) infinite ease-in-out; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; box-shadow: 0 0 8px #fff; } }
+
+        /* --- MENU --- */
+        .logo-corner { position: fixed; top: 25px; left: 30px; width: 110px; z-index: 2000; }
+        header { position: fixed; top: 0; width: 100%; height: 80px; display: flex; justify-content: center; align-items: center; z-index: 1000; }
+        .nav-menu { display: flex; list-style: none; gap: 40px; padding: 0; }
+        .nav-link { color: #fff; text-decoration: none; font-size: 10px; letter-spacing: 4px; text-transform: uppercase; opacity: 0.4; transition: 0.3s; }
+        .nav-link:hover { opacity: 1; letter-spacing: 6px; }
+
+        /* --- CONTEÚDO DE CONTACTOS --- */
+        .contact-wrapper {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+        }
+
+        .contact-title {
+            font-size: 10px; letter-spacing: 12px; text-transform: uppercase;
+            color: #444; margin-bottom: 50px;
+        }
+
+        .social-links { display: flex; flex-direction: column; gap: 30px; }
+
+        .social-item {
+            text-decoration: none; color: #fff; font-size: 18px;
+            letter-spacing: 5px; text-transform: uppercase;
+            font-weight: 200; transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative; padding: 10px;
+        }
+
+        .social-item:hover {
+            letter-spacing: 10px; opacity: 1;
+            text-shadow: 0 0 15px rgba(255,255,255,0.5);
+        }
+
+        .email-info {
+            margin-top: 80px; font-size: 9px; color: #222;
+            letter-spacing: 3px; text-transform: uppercase;
+        }
+
+        #audio-toggle { position: fixed; bottom: 30px; right: 30px; font-size: 9px; letter-spacing: 2px; color: #444; z-index: 2000; }
+/* --- ESTILO DO RODAPÉ --- */
+.main-footer {
+    width: 100%;
+    padding: 60px 0 40px 0;
+    margin-top: 100px;
+    background: transparent;
+    text-align: center;
+    position: relative;
+    z-index: 1000;
+}
+
+.footer-line {
+    width: 40px;
+    height: 1px;
+    background: #222; /* Linha bem discreta */
+    margin: 0 auto 30px auto;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.copyright, .location {
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: #333; /* Cinza escuro para não brilhar mais que o conteúdo */
+    text-transform: uppercase;
+}
+
+.footer-nav {
+    display: flex;
+    gap: 25px;
+}
+
+.footer-link {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #666;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.footer-link:hover {
+    color: #fff;
+    letter-spacing: 4px;
+}
+
+/* Ajuste para mobile */
+@media (max-width: 600px) {
+    .footer-nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
