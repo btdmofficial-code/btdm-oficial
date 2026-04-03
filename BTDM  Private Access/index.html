@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BTDM | Private Access</title>
      <link rel="stylesheet" href="Senhstyle.css">
+     <link rel="icon" type="image/png" href="favicon.png">
 </head>
 <body onclick="startAudio()">
 
@@ -76,7 +77,7 @@
         // 4. LÓGICA DE SENHA
         function checkAccess() {
             const pass = document.getElementById('password').value;
-            if(pass === '1234') { // <--- Altere sua senha aqui
+            if(pass === '12346') { // <--- Altere sua senha aqui
                 document.getElementById('gatekeeper').classList.add('page-exit');
                 setTimeout(() => {
                     window.location.href = "MENU/Menu.html"; 
