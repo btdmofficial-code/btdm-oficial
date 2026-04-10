@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTDM | Private Access</title>
+     <link rel="stylesheet" href="Senhstyle.css">
+     <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body onclick="startAudio()">
+
+    <div id="cursor"></div>
+    <div id="star-container"></div>
+
+    <audio id="bg-beat" loop>
+        <source src="/MENU/beat-trap.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="gatekeeper">
+        <img src="Artboard.png" alt="AARAD" class="logo-main">
+        <div class="subtitle">Enter the Archive</div>
+        
+        <input type="password" id="password" placeholder="PASSWORD" class="interactive">
+        <button onclick="checkAccess()" class="interactive">Unlock</button>
+        
+        <div id="sound-prompt">CLICK TO ACTIVATE AUDIO</div>
+    </div>
+
+    <script>
+        // 1. GERAR ESTRELAS (SEM MOVIMENTO)
+        function createStars() {
+            const container = document.getElementById('star-container');
+            for (let i = 0; i < 120; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 2 + 'px';
+                star.style.width = size;
+                star.style.height = size;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+                star.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(star);
+            }
+        }
+        createStars();
+
+        // 2. CURSOR E INTERAÇÃO
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', e => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        document.querySelectorAll('.interactive').forEach(el => {
+            el.addEventListener('mouseenter', () => { 
+                cursor.style.transform = 'translate(-50%, -50%) scale(2.5)'; 
+                cursor.style.background = 'rgba(255,255,255,0.1)'; 
+            });
+            el.addEventListener('mouseleave', () => { 
+                cursor.style.transform = 'translate(-50%, -50%) scale(1)'; 
+                cursor.style.background = 'transparent'; 
+            });
+        });
+
+        // 3. SOM NO PRIMEIRO CLIQUE
+        let audioActive = false;
+        function startAudio() {
+            if (!audioActive) {
+                const beat = document.getElementById('bg-beat');
+                beat.play();
+                document.getElementById('sound-prompt').innerText = "AUDIO ENCRYPTED";
+                audioActive = true;
+            }
+        }
+
+        // 4. LÓGICA DE SENHA
+        function checkAccess() {
+            const pass = document.getElementById('password').value;
+            if(pass === '12346') { // <--- Altere sua senha aqui
+                document.getElementById('gatekeeper').classList.add('page-exit');
+                setTimeout(() => {
+                    window.location.href = "MENU/Menu.html"; 
+                }, 1000); 
+            } else {
+                document.getElementById('password').style.borderColor = "#ff3333";
+                setTimeout(() => { document.getElementById('password').style.borderColor = "#111"; }, 500);
+            }
+        }
+
+        // Tecla Enter para entrar
+        document.getElementById('password').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') checkAccess();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTDM | SHOP</title>
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="stylesheet" href="Shopstyle.css">
+</head>
+<body>
+
+    <div id="preloader">
+        <img src="../Artboard.png" class="loading-logo">
+    </div>
+
+    <div id="cursor"></div>
+    <div id="star-container"></div>
+    <div id="audio-toggle" onclick="toggleAudio()" class="interactive">SOUND: OFF</div>
+
+    <audio id="bg-beat" loop>
+        <source src="/MENU/beat-trap.mp3" type="audio/mpeg">
+    </audio>
+
+    <a href="Index.html">
+        <img src="../Artboard.png" class="logo-corner">
+    </a>
+
+    <header>
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="/MENU/Menu.html" class="nav-link">Home</a></li>
+                <li><a href="/SOLD/Vend.html" class="nav-link">Vendidos</a></li>
+                <li><a href="/CONTA/Cont.html" class="nav-link">Contactos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="shop-container">
+        <div class="product-card interactive">
+            <div class="preorder-badge">PRE-ORDER</div>
+            <div class="slider-container">
+                <button class="arrow left" onclick="moveSlide(this, -1)">&#10094;</button>
+                <div class="slider" data-index="0">
+                    <img src="4.png" class="active">
+                    <img src="4.1.png">
+                    <img src="4.2.png">
+                    <img src="/SOLD/3_alt3.png">
+                    <img src="/SOLD/3_alt4.png">
+                </div>
+                <button class="arrow right" onclick="moveSlide(this, 1)">&#10095;</button>
+            </div>
+            <div class="product-info">
+                <div class="product-name">BTDM! "ORBIT" ARCHIVE01</div>
+                <div class="product-price">€30.00</div>
+                <a href="#" class="shop-btn" data-stock="10">A Carregar...</a>
+            </div>
+        </div>
+
+        <div class="product-card interactive">
+            <div class="slider-container">
+                <button class="arrow left" onclick="moveSlide(this, -1)">&#10094;</button>
+                <div class="slider" data-index="0">
+                    <img src="/SOLD/3.png" class="active">
+                    <img src="/SOLD/3_alt.png">
+                     <img src="4.png">
+                    <img src="/SOLD/3.png">
+                    </div>
+                <button class="arrow right" onclick="moveSlide(this, 1)">&#10095;</button>
+            </div>
+            <div class="product-info">
+                <div class="product-name">AARAD "NEBULA" HOODIE</div>
+                <div class="product-price">€85.00</div>
+                <a href="#" class="shop-btn" data-stock="5">A Carregar...</a>
+            </div>
+        </div>
+        
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <span class="copyright">© 2026 BTDM ARCHIVE — ALL RIGHTS RESERVED</span>
+            <nav class="footer-nav">
+                <a href="termos.html" class="footer-link">Termos & Condições</a>
+                <a href="Contactos.html" class="footer-link">Suporte</a>
+            </nav>
+            <span class="location">WORLDWIDE SHIPPING // NO LOCAL SALES</span>
+        </div>
+    </footer>
+
+    <script>
+        // 1. ESTRELAS ESTÁTICAS
+        function createStars() {
+            const container = document.getElementById('star-container');
+            for (let i = 0; i < 150; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 2 + 'px';
+                star.style.width = size; star.style.height = size;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                container.appendChild(star);
+            }
+        }
+        createStars();
+
+        // 2. CONTROLO DO SLIDER
+        function moveSlide(button, step) {
+            const slider = button.parentElement.querySelector('.slider');
+            const imgs = slider.querySelectorAll('img');
+            let currentIndex = parseInt(slider.getAttribute('data-index'));
+            imgs[currentIndex].classList.remove('active');
+            currentIndex = (currentIndex + step + imgs.length) % imgs.length;
+            imgs[currentIndex].classList.add('active');
+            slider.setAttribute('data-index', currentIndex);
+        }
+
+        // 3. LÓGICA DE TEMPO + STOCK + PRÉ-VENDA
+        function checkShopStatus() {
+            const status = localStorage.getItem("aarad_status"); // released ou null
+            const btns = document.querySelectorAll('.shop-btn');
+            
+            const stripeLinks = [
+                "https://buy.stripe.com/LINK_PRODUTO_1",
+                "https://buy.stripe.com/LINK_PRODUTO_2"
+            ];
+
+            btns.forEach((btn, index) => {
+                const stock = parseInt(btn.getAttribute('data-stock'));
+
+                if (stock <= 0) {
+                    btn.innerText = "SOLD OUT";
+                    btn.classList.add('btn-sold-out');
+                } 
+                else if (status === "released") {
+                    btn.innerText = "BUY NOW";
+                    btn.href = stripeLinks[index];
+                    btn.classList.add('btn-released');
+                } 
+                else {
+                    btn.innerText = "PRE-ORDER NOW";
+                    btn.href = "https://buy.stripe.com/LINK_PREORDER"; 
+                    btn.classList.add('btn-released');
+                }
+            });
+        }
+        setInterval(checkShopStatus, 1000);
+
+        // 4. ÁUDIO
+        const beat = document.getElementById('bg-beat');
+        const audioBtn = document.getElementById('audio-toggle');
+
+        function toggleAudio() {
+            if (beat.paused) {
+                beat.play();
+                audioBtn.innerText = "SOUND: ON";
+            } else {
+                beat.pause();
+                audioBtn.innerText = "SOUND: OFF";
+            }
+        }
+
+        // 5. CURSOR & PRELOADER
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', e => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').style.opacity = '0';
+                setTimeout(() => document.getElementById('preloader').remove(), 1000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
