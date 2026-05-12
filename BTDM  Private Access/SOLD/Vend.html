@@ -29,9 +29,13 @@
 
         /* --- CURSOR --- */
         #cursor {
-            width: 15px; height: 15px; border: 1px solid #fff; border-radius: 50%;
+            width: 24px; height: 24px; background: #fff; border: none; border-radius: 0;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 56%, 79% 91%, 50% 70%, 21% 91%, 32% 56%, 2% 35%, 39% 35%);
+            -webkit-clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 56%, 79% 91%, 50% 70%, 21% 91%, 32% 56%, 2% 35%, 39% 35%);
             position: fixed; pointer-events: none; z-index: 10000;
-            transform: translate(-50%, -50%); transition: transform 0.1s ease;
+            transform: translate(-50%, -50%); transform-origin: center;
+            filter: drop-shadow(0 0 6px rgba(255,255,255,0.8));
+            transition: transform 0.1s ease, filter 0.1s ease, background 0.1s ease;
         }
 
         /* --- ESTRELAS --- */
@@ -164,8 +168,8 @@
         });
 
         document.querySelectorAll('.interactive, .nav-link').forEach(el => {
-            el.addEventListener('mouseenter', () => { cursor.style.transform = 'translate(-50%, -50%) scale(2.5)'; cursor.style.background = 'rgba(255,255,255,0.1)'; });
-            el.addEventListener('mouseleave', () => { cursor.style.transform = 'translate(-50%, -50%) scale(1)'; cursor.style.background = 'transparent'; });
+            el.addEventListener('mouseenter', () => { cursor.style.transform = 'translate(-50%, -50%) scale(2.5)'; cursor.style.background = 'rgba(255,255,255,0.95)'; });
+            el.addEventListener('mouseleave', () => { cursor.style.transform = 'translate(-50%, -50%) scale(1)'; cursor.style.background = '#fff'; });
         });
 
         // 3. SOM (Fica gravado se estava ON ou OFF no navegador)
