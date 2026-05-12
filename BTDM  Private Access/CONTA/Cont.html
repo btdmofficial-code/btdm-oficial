@@ -77,11 +77,11 @@
         document.querySelectorAll('.interactive, .nav-link').forEach(el => {
             el.addEventListener('mouseenter', () => { 
                 cursor.style.transform = 'translate(-50%, -50%) scale(2.5)'; 
-                cursor.style.background = 'rgba(255,255,255,0.1)'; 
+                cursor.style.background = 'rgba(255,255,255,0.95)'; 
             });
             el.addEventListener('mouseleave', () => { 
                 cursor.style.transform = 'translate(-50%, -50%) scale(1)'; 
-                cursor.style.background = 'transparent'; 
+                cursor.style.background = '#fff'; 
             });
         });
 
